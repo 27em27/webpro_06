@@ -49,7 +49,6 @@ app.get("/keiyo2/:number", (req, res) => {
   res.render('keiyo2_detail', { data: detail });
 });
 
-
 app.get("/hello1", (req, res) => {
   const message1 = "Hello world";
   const message2 = "Bon jour";
