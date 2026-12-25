@@ -430,6 +430,27 @@ app.get("/avengers", (req, res) => {
   res.render("character_list", { title: "アベンジャーズ", base: "/avengers", label: "所属", data: avengersCharacters });
 });
 
+// 新規登録画面
+app.get("/avengers/create", (req, res) => {
+  res.render("character_form", { title: "アベンジャーズ", base: "/avengers", label: "所属", item: null });
+});
+
+// 新規登録
+app.post("/avengers", (req, res) => {
+  if (!validInput(req.body)) {
+    return res.status(400).send("入力内容を確認して、前の画面に戻ってください。");
+  }
+  const name = req.body.name.trim();
+  const affiliation = req.body.affiliation;
+  const description = req.body.description;
+  avengersCharacters.push({
+    id: avengersNextId, name: name, affiliation: affiliation, description: description,
+    image: "", fullImage: ""
+  });
+  avengersNextId += 1;
+  res.redirect("/avengers");
+});
+
 // 詳細表示（固定のURLより後に書く）
 app.get("/avengers/:id", (req, res) => {
   const number = findNumber(avengersCharacters, req.params.id);
