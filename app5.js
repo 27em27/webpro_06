@@ -451,7 +451,31 @@ app.post("/avengers", (req, res) => {
   res.redirect("/avengers");
 });
 
-// 詳細表示（固定のURLより後に書く）
+// 編集画面
+app.get("/avengers/edit/:id", (req, res) => {
+  const number = findNumber(avengersCharacters, req.params.id);
+  if (number == -1) {
+    return res.status(404).send("キャラクターが見つかりません。");
+  }
+  res.render("character_form", { title: "アベンジャーズ", base: "/avengers", label: "所属", item: avengersCharacters[number] });
+});
+
+// 更新
+app.post("/avengers/update/:id", (req, res) => {
+  const number = findNumber(avengersCharacters, req.params.id);
+  if (number == -1) {
+    return res.status(404).send("キャラクターが見つかりません。");
+  }
+  if (!validInput(req.body)) {
+    return res.status(400).send("入力内容を確認して、前の画面に戻ってください。");
+  }
+  avengersCharacters[number].name = req.body.name.trim();
+  avengersCharacters[number].affiliation = req.body.affiliation;
+  avengersCharacters[number].description = req.body.description;
+  res.redirect("/avengers/" + req.params.id);
+});
+
+// 詳細表示
 app.get("/avengers/:id", (req, res) => {
   const number = findNumber(avengersCharacters, req.params.id);
   if (number == -1) {
