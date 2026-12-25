@@ -203,6 +203,18 @@ let aotCharacters = [
   { id: 13, name: "クリスタ・レンズ", affiliation: "第104期訓練兵団", description: "仲間に対して思いやりを持つ訓練兵。", image: "/public/images/進撃/kurista_face.png", fullImage: "/public/images/進撃/kurista_body.png" },
   { id: 14, name: "マルコ・ボット", affiliation: "第104期訓練兵団", description: "周囲をまとめることが得意な訓練兵。", image: "/public/images/進撃/maruko_face.png", fullImage: "/public/images/進撃/maruko_body.png" },
 ];
+let harrypotterCharacters = [
+  { id: 1, name: "ハリー・ポッター", affiliation: "グリフィンドール", description: "ホグワーツで魔法を学ぶ物語の主人公。", image: "/public/images/harrypotter/harry.png", fullImage: "" },
+  { id: 2, name: "ハーマイオニー・グレンジャー", affiliation: "グリフィンドール", description: "豊富な知識と優れた魔法の技術を持つ。", image: "/public/images/harrypotter/hermione.png", fullImage: "" },
+  { id: 3, name: "ロン・ウィーズリー", affiliation: "グリフィンドール", description: "ハリーの親友で、共に冒険する仲間。", image: "/public/images/harrypotter/ron.png", fullImage: "" },
+  { id: 4, name: "ドラコ・マルフォイ", affiliation: "スリザリン", description: "ハリーと対立することの多い生徒。", image: "/public/images/harrypotter/draco.png", fullImage: "" },
+  { id: 5, name: "アルバス・ダンブルドア", affiliation: "ホグワーツ", description: "ホグワーツの校長を務める魔法使い。", image: "/public/images/harrypotter/dumbledore.png", fullImage: "" },
+  { id: 6, name: "セブルス・スネイプ", affiliation: "ホグワーツ", description: "魔法薬学などを教える教師。", image: "/public/images/harrypotter/snape.png", fullImage: "" },
+  { id: 7, name: "ルーナ・ラブグッド", affiliation: "レイブンクロー", description: "独自の視点と豊かな想像力を持つ生徒。", image: "/public/images/harrypotter/luna.png", fullImage: "" },
+  { id: 8, name: "ルビウス・ハグリッド", affiliation: "ホグワーツ", description: "魔法生物を大切にする人物。", image: "/public/images/harrypotter/hagrid.png", fullImage: "" },
+  { id: 9, name: "シリウス・ブラック", affiliation: "不死鳥の騎士団", description: "ハリーの家族と深いつながりを持つ魔法使い。", image: "/public/images/harrypotter/sirius.png", fullImage: "" },
+  { id: 10, name: "ヴォルデモート", affiliation: "死喰い人", description: "強大な魔力を持つ闇の魔法使い。", image: "/public/images/harrypotter/voldemort.png", fullImage: "" },
+];
 
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
