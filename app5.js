@@ -3,6 +3,7 @@ const app = express();
 
 app.set('view engine', 'ejs');
 app.use("/public", express.static(__dirname + "/public"));
+app.use(express.urlencoded({ extended: true }));
 
 let station = [
   { id: 1, code: "JE01", name: "東京駅" },
@@ -42,11 +43,61 @@ app.get("/keiyo2", (req, res) => {
   res.render('keiyo2', { data: station2 });
 });
 
+// Create
+app.get("/keiyo2/create", (req, res) => {
+  res.redirect('/public/keiyo2_new.html');
+});
+
+
 app.get("/keiyo2/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   const number = req.params.number;
   const detail = station2[number];
-  res.render('keiyo2_detail', { data: detail });
+  res.render('keiyo2_detail', {id: number, data: detail});
+});
+
+// Delete
+app.get("/keiyo2/delete/:number", (req, res) => {
+  // 本来は削除の確認ページを表示する
+  // 本来は削除する番号が存在するか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  station2.splice( req.params.number, 1 );
+  res.redirect('/keiyo2' );
+});
+
+// Create
+app.post("/keiyo2", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const id = station2.length + 1;
+  const code = req.body.code;
+  const name = req.body.name;
+  const change = req.body.change;
+  const passengers = req.body.passengers;
+  const distance = req.body.distance;
+  station2.push( { id: id, code: code, name: name, change: change, passengers: passengers, distance: distance } );
+  console.log( station2 );
+  res.render('keiyo2', {data: station2} );
+});
+
+// Edit
+app.get("/keiyo2/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = station2[ number ];
+  res.render('keiyo2_edit', {id: number, data: detail} );
+});
+
+// Update
+app.post("/keiyo2/update/:number", (req, res) => {
+  // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  station2[req.params.number].code = req.body.code;
+  station2[req.params.number].name = req.body.name;
+  station2[req.params.number].change = req.body.change;
+  station2[req.params.number].passengers = req.body.passengers;
+  station2[req.params.number].distance = req.body.distance;
+  console.log( station2 );
+  res.redirect('/keiyo2' );
 });
 
 app.get("/hello1", (req, res) => {
@@ -135,5 +186,23 @@ app.get("/janken2", (req, res) => {
   }
   res.render( 'janken', display );
 });
+
+let aotCharacters = [
+  { id: 1, name: "エレン・イェーガー", affiliation: "調査兵団", description: "自由を求めて巨人と戦う物語の中心人物。", image: "/public/images/進撃/elen_face.png", fullImage: "/public/images/進撃/elen_body.png" },
+  { id: 2, name: "ミカサ・アッカーマン", affiliation: "調査兵団", description: "優れた戦闘能力を持ち、仲間を守ろうとする兵士。", image: "/public/images/進撃/mikasa_face.png", fullImage: "/public/images/進撃/mikasa_body.png" },
+  { id: 3, name: "アルミン・アルレルト", affiliation: "調査兵団", description: "知識と洞察力を生かして作戦を立てる兵士。", image: "/public/images/進撃/almin_face.png", fullImage: "/public/images/進撃/almin_body.png" },
+  { id: 4, name: "リヴァイ", affiliation: "調査兵団", description: "卓越した戦闘技術を持つ兵士長。", image: "/public/images/進撃/rivai_face.png", fullImage: "/public/images/進撃/rivai_body.png" },
+  { id: 5, name: "エルヴィン・スミス", affiliation: "調査兵団", description: "人類の未来を考え、兵団を率いる団長。", image: "/public/images/進撃/elvin_face.png", fullImage: "/public/images/進撃/elvin_body.png" },
+  { id: 6, name: "ハンジ・ゾエ", affiliation: "調査兵団", description: "巨人の研究に強い関心を持つ兵士。", image: "/public/images/進撃/hanji_face.png", fullImage: "/public/images/進撃/hanji_body.png" },
+  { id: 7, name: "ジャン・キルシュタイン", affiliation: "調査兵団", description: "現実的な考え方と指揮能力を持つ兵士。", image: "/public/images/進撃/jan_face.png", fullImage: "/public/images/進撃/jan_body.png" },
+  { id: 8, name: "コニー・スプリンガー", affiliation: "調査兵団", description: "仲間思いで身軽な兵士。", image: "/public/images/進撃/cony_face.png", fullImage: "/public/images/進撃/cony_body.png" },
+  { id: 9, name: "サシャ・ブラウス", affiliation: "調査兵団", description: "狩猟で培った感覚と弓の技術を持つ兵士。", image: "/public/images/進撃/sasha_face.png", fullImage: "/public/images/進撃/sasha_body.png" },
+  { id: 10, name: "アニ・レオンハート", affiliation: "第104期訓練兵団", description: "格闘術に優れた訓練兵。", image: "/public/images/進撃/ani_face.png", fullImage: "/public/images/進撃/ani_body.png" },
+  { id: 11, name: "ライナー・ブラウン", affiliation: "第104期訓練兵団", description: "体格がよく、訓練兵の中で頼られる存在。", image: "/public/images/進撃/liner_face.png", fullImage: "/public/images/進撃/liner_body.png" },
+  { id: 12, name: "ベルトルト・フーバー", affiliation: "第104期訓練兵団", description: "落ち着いた性格で高い能力を持つ訓練兵。", image: "/public/images/進撃/berutolt_face.png", fullImage: "/public/images/進撃/berutolt_body.png" },
+  { id: 13, name: "クリスタ・レンズ", affiliation: "第104期訓練兵団", description: "仲間に対して思いやりを持つ訓練兵。", image: "/public/images/進撃/kurista_face.png", fullImage: "/public/images/進撃/kurista_body.png" },
+  { id: 14, name: "マルコ・ボット", affiliation: "第104期訓練兵団", description: "周囲をまとめることが得意な訓練兵。", image: "/public/images/進撃/maruko_face.png", fullImage: "/public/images/進撃/maruko_body.png" },
+];
+
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
