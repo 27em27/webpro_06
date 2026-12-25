@@ -272,5 +272,25 @@ app.get("/aot", (req, res) => {
   res.render("character_list", { title: "進撃の巨人", base: "/aot", label: "所属", data: aotCharacters });
 });
 
+// 新規登録画面
+app.get("/aot/create", (req, res) => {
+  res.render("character_form", { title: "進撃の巨人", base: "/aot", label: "所属", item: null });
+});
+
+// 新規登録
+app.post("/aot", (req, res) => {
+  if (!validInput(req.body)) {
+    return res.status(400).send("入力内容を確認して、前の画面に戻ってください。");
+  }
+  const name = req.body.name.trim();
+  const affiliation = req.body.affiliation;
+  const description = req.body.description;
+  aotCharacters.push({
+    id: aotNextId, name: name, affiliation: affiliation, description: description,
+    image: "", fullImage: ""
+  });
+  aotNextId += 1;
+  res.redirect("/aot");
+});
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
