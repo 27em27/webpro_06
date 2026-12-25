@@ -345,4 +345,19 @@ app.get("/aot/:id", (req, res) => {
   res.render("character_detail", { title: "進撃の巨人", base: "/aot", label: "所属", item: aotCharacters[number] });
 });
 
+// ===== ハリー・ポッター =====
+// 一覧表示
+app.get("/harrypotter", (req, res) => {
+  res.render("character_list", { title: "ハリー・ポッター", base: "/harrypotter", label: "所属・寮", data: harrypotterCharacters });
+});
+
+// 詳細表示（固定のURLより後に書く）
+app.get("/harrypotter/:id", (req, res) => {
+  const number = findNumber(harrypotterCharacters, req.params.id);
+  if (number == -1) {
+    return res.status(404).send("キャラクターが見つかりません。");
+  }
+  res.render("character_detail", { title: "ハリー・ポッター", base: "/harrypotter", label: "所属・寮", item: harrypotterCharacters[number] });
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
