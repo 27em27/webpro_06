@@ -475,6 +475,25 @@ app.post("/avengers/update/:id", (req, res) => {
   res.redirect("/avengers/" + req.params.id);
 });
 
+// 削除確認画面（
+app.get("/avengers/delete/:id", (req, res) => {
+  const number = findNumber(avengersCharacters, req.params.id);
+  if (number == -1) {
+    return res.status(404).send("キャラクターが見つかりません。");
+  }
+  res.render("character_delete", { title: "アベンジャーズ", base: "/avengers", label: "所属", item: avengersCharacters[number] });
+});
+
+// 削除
+app.post("/avengers/delete/:id", (req, res) => {
+  const number = findNumber(avengersCharacters, req.params.id);
+  if (number == -1) {
+    return res.status(404).send("キャラクターが見つかりません。");
+  }
+  avengersCharacters.splice(number, 1);
+  res.redirect("/avengers");
+});
+
 // 詳細表示
 app.get("/avengers/:id", (req, res) => {
   const number = findNumber(avengersCharacters, req.params.id);
