@@ -396,6 +396,25 @@ app.post("/harrypotter/update/:id", (req, res) => {
   res.redirect("/harrypotter/" + req.params.id);
 });
 
+// 削除確認画面
+app.get("/harrypotter/delete/:id", (req, res) => {
+  const number = findNumber(harrypotterCharacters, req.params.id);
+  if (number == -1) {
+    return res.status(404).send("キャラクターが見つかりません。");
+  }
+  res.render("character_delete", { title: "ハリー・ポッター", base: "/harrypotter", label: "所属・寮", item: harrypotterCharacters[number] });
+});
+
+// 削除
+app.post("/harrypotter/delete/:id", (req, res) => {
+  const number = findNumber(harrypotterCharacters, req.params.id);
+  if (number == -1) {
+    return res.status(404).send("キャラクターが見つかりません。");
+  }
+  harrypotterCharacters.splice(number, 1);
+  res.redirect("/harrypotter");
+});
+
 // 詳細表示（固定のURLより後に書く）
 app.get("/harrypotter/:id", (req, res) => {
   const number = findNumber(harrypotterCharacters, req.params.id);
