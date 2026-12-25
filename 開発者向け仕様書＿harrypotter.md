@@ -79,3 +79,44 @@ let harrypotterCharacters = [
 ```
 
 画像は既存の `public/images/harrypotter/` 内の実ファイルを参照する．一覧と詳細に同じ画像を表示する．新規登録では画像パスを空文字とし，編集時は元の画像パスを保持する．追加時には既存IDと重複しない識別番号を割り当てる．サーバー停止後のデータ保持は行わない．
+
+## 5. リソース名とHTTPメソッド
+
+ブラウザはGETで画面を取得し，HTMLフォームのPOSTで登録・更新・削除を実行する．データ操作専用のJSON APIは別に設けない．
+
+| HTTPメソッド・パス | 処理 | パラメータ | 正常時 |
+| --- | --- | --- | --- |
+| GET /harrypotter | 一覧画面 | なし | 200 HTML |
+| GET /harrypotter/create | 新規追加画面 | なし | 200 HTML |
+| GET /harrypotter/:id | 詳細画面 | id | 200 HTML |
+| GET /harrypotter/edit/:id | 編集画面 | id | 200 HTML |
+| POST /harrypotter | 新規登録 | フォーム入力 | 302 一覧へ |
+| POST /harrypotter/update/:id | 更新 | id，フォーム入力 | 302 詳細へ |
+| GET /harrypotter/delete/:id | 削除確認画面 | id | 200 HTML |
+| POST /harrypotter/delete/:id | 削除の確定 | id | 302 一覧へ |
+
+フォームの送信項目は name，affiliation，description とする．POSTは `express.urlencoded({ extended: true })` によって受け取り，`req.body` から各項目を取得する．パスのIDは `req.params.id` で取得する．入力が不正な場合は400，存在しないIDの場合は404を返す．
+
+## 6. 画面仕様・画面遷移
+
+| 画面 | 表示・操作項目 |
+| --- | --- |
+| 一覧画面 | キャラクター名，画像，所属，詳細へのリンク，追加操作 |
+| 詳細画面 | 名前，所属，説明，画像，編集・削除・一覧へ戻る操作 |
+| 削除確認画面 | 対象の名前，削除確定，キャンセル |
+| 編集画面 | 既存情報を表示するフォーム，保存・キャンセル操作 |
+| 追加画面 | 名前，所属，説明の入力欄，登録操作 |
+
+```mermaid
+flowchart TD
+    A[一覧画面] --> B[詳細画面]
+    B --> E[編集画面]
+    E -->|更新・キャンセル| B
+    A --> C[追加画面]
+    B -->|戻る| A
+    B --> F[削除確認画面]
+    F -->|確定| A
+    F -->|キャンセル| B
+    C -->|登録成功・キャンセル| A
+    C -->|入力エラー| G[エラーメッセージ]
+```
