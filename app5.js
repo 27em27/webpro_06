@@ -351,6 +351,27 @@ app.get("/harrypotter", (req, res) => {
   res.render("character_list", { title: "ハリー・ポッター", base: "/harrypotter", label: "所属・寮", data: harrypotterCharacters });
 });
 
+// 新規登録画面
+app.get("/harrypotter/create", (req, res) => {
+  res.render("character_form", { title: "ハリー・ポッター", base: "/harrypotter", label: "所属・寮", item: null });
+});
+
+// 新規登録
+app.post("/harrypotter", (req, res) => {
+  if (!validInput(req.body)) {
+    return res.status(400).send("入力内容を確認して、前の画面に戻ってください。");
+  }
+  const name = req.body.name.trim();
+  const affiliation = req.body.affiliation;
+  const description = req.body.description;
+  harrypotterCharacters.push({
+    id: harrypotterNextId, name: name, affiliation: affiliation, description: description,
+    image: "", fullImage: ""
+  });
+  harrypotterNextId += 1;
+  res.redirect("/harrypotter");
+});
+
 // 詳細表示（固定のURLより後に書く）
 app.get("/harrypotter/:id", (req, res) => {
   const number = findNumber(harrypotterCharacters, req.params.id);
