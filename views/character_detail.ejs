@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | キャラクター図鑑</title>
+  <link rel="stylesheet" href="/public/character.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/">キャラクター図鑑</a>
+  <nav>
+    <a href="/aot">進撃の巨人</a>
+    <a href="/harrypotter">ハリー・ポッター</a>
+    <a href="/avengers">アベンジャーズ</a>
+  </nav>
+</header>
+<main>
+  <p><a href="<%= base %>">← 一覧へ戻る</a></p>
+  <section class="panel">
+    <h1><%= item.name %></h1>
+    <% if (item.fullImage != "") { %>
+      <img class="detail-image" src="<%= item.fullImage %>" alt="<%= item.name %>">
+    <% } else if (item.image != "") { %>
+      <img class="detail-image" src="<%= item.image %>" alt="<%= item.name %>">
+    <% } else { %>
+      <p>画像なし</p>
+    <% } %>
+    <h2><%= label %></h2>
+    <p><%= item.affiliation %></p>
+    <h2>紹介文</h2>
+    <p class="description"><%= item.description %></p>
+    <a class="button primary" href="<%= base %>/edit/<%= item.id %>">編集する</a>
+    <a class="button danger" href="<%= base %>/delete/<%= item.id %>">削除する</a>
+  </section>
+</main>
+</body>
+</html>
