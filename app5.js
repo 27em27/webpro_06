@@ -372,6 +372,30 @@ app.post("/harrypotter", (req, res) => {
   res.redirect("/harrypotter");
 });
 
+// 編集画面
+app.get("/harrypotter/edit/:id", (req, res) => {
+  const number = findNumber(harrypotterCharacters, req.params.id);
+  if (number == -1) {
+    return res.status(404).send("キャラクターが見つかりません。");
+  }
+  res.render("character_form", { title: "ハリー・ポッター", base: "/harrypotter", label: "所属・寮", item: harrypotterCharacters[number] });
+});
+
+// 更新
+app.post("/harrypotter/update/:id", (req, res) => {
+  const number = findNumber(harrypotterCharacters, req.params.id);
+  if (number == -1) {
+    return res.status(404).send("キャラクターが見つかりません。");
+  }
+  if (!validInput(req.body)) {
+    return res.status(400).send("入力内容を確認して、前の画面に戻ってください。");
+  }
+  harrypotterCharacters[number].name = req.body.name.trim();
+  harrypotterCharacters[number].affiliation = req.body.affiliation;
+  harrypotterCharacters[number].description = req.body.description;
+  res.redirect("/harrypotter/" + req.params.id);
+});
+
 // 詳細表示（固定のURLより後に書く）
 app.get("/harrypotter/:id", (req, res) => {
   const number = findNumber(harrypotterCharacters, req.params.id);
