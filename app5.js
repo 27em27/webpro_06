@@ -233,5 +233,38 @@ let avengersCharacters = [
   { id: 11, name: "ロキ", affiliation: "アスガルド", description: "幻術などを使うソーの弟。", image: "/public/images/avengers/loki.png", fullImage: "" },
 ];
 
+// IDを配列の添字と区別するためfor文で対象を探す
+function findNumber(data, id) {
+  for (let i = 0; i < data.length; i++) {
+    if (String(data[i].id) === id) {
+      return i;
+    }
+  }
+  return -1;
+}
+
+// 名前は必須．前後の空白を除いて文字数を確認
+function validInput(body) {
+  if (!body || typeof body.name !== "string" ||
+      typeof body.affiliation !== "string" ||
+      typeof body.description !== "string") {
+    return false;
+  }
+  if (body.name.trim().length == 0 || body.name.length > 100 ||
+      body.affiliation.length > 100 || body.description.length > 1000) {
+    return false;
+  }
+  return true;
+}
+
+let aotNextId = 15;
+let harrypotterNextId = 11;
+let avengersNextId = 12;
+
+// 作品選択画面
+app.get("/", (req, res) => {
+  res.render("character_home");
+});
+
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
