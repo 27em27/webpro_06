@@ -187,6 +187,8 @@ app.get("/janken2", (req, res) => {
   res.render( 'janken', display );
 });
 
+
+// ===== 3作品の初期データ =====
 let aotCharacters = [
   { id: 1, name: "エレン・イェーガー", affiliation: "調査兵団", description: "自由を求めて巨人と戦う物語の中心人物。", image: "/public/images/進撃/elen_face.png", fullImage: "/public/images/進撃/elen_body.png" },
   { id: 2, name: "ミカサ・アッカーマン", affiliation: "調査兵団", description: "優れた戦闘能力を持ち、仲間を守ろうとする兵士。", image: "/public/images/進撃/mikasa_face.png", fullImage: "/public/images/進撃/mikasa_body.png" },
@@ -203,6 +205,7 @@ let aotCharacters = [
   { id: 13, name: "クリスタ・レンズ", affiliation: "第104期訓練兵団", description: "仲間に対して思いやりを持つ訓練兵。", image: "/public/images/進撃/kurista_face.png", fullImage: "/public/images/進撃/kurista_body.png" },
   { id: 14, name: "マルコ・ボット", affiliation: "第104期訓練兵団", description: "周囲をまとめることが得意な訓練兵。", image: "/public/images/進撃/maruko_face.png", fullImage: "/public/images/進撃/maruko_body.png" },
 ];
+
 let harrypotterCharacters = [
   { id: 1, name: "ハリー・ポッター", affiliation: "グリフィンドール", description: "ホグワーツで魔法を学ぶ物語の主人公。", image: "/public/images/harrypotter/harry.png", fullImage: "" },
   { id: 2, name: "ハーマイオニー・グレンジャー", affiliation: "グリフィンドール", description: "豊富な知識と優れた魔法の技術を持つ。", image: "/public/images/harrypotter/hermione.png", fullImage: "" },
@@ -214,6 +217,20 @@ let harrypotterCharacters = [
   { id: 8, name: "ルビウス・ハグリッド", affiliation: "ホグワーツ", description: "魔法生物を大切にする人物。", image: "/public/images/harrypotter/hagrid.png", fullImage: "" },
   { id: 9, name: "シリウス・ブラック", affiliation: "不死鳥の騎士団", description: "ハリーの家族と深いつながりを持つ魔法使い。", image: "/public/images/harrypotter/sirius.png", fullImage: "" },
   { id: 10, name: "ヴォルデモート", affiliation: "死喰い人", description: "強大な魔力を持つ闇の魔法使い。", image: "/public/images/harrypotter/voldemort.png", fullImage: "" },
+];
+
+let avengersCharacters = [
+  { id: 1, name: "アイアンマン", affiliation: "アベンジャーズ", description: "トニー・スタークが開発したスーツで戦うヒーロー。", image: "/public/images/avengers/ironman.png", fullImage: "" },
+  { id: 2, name: "キャプテン・アメリカ", affiliation: "アベンジャーズ", description: "盾を使って戦うスティーブ・ロジャース。", image: "/public/images/avengers/captain_america.png", fullImage: "" },
+  { id: 3, name: "ソー", affiliation: "アベンジャーズ", description: "雷の力を持つアスガルドの戦士。", image: "/public/images/avengers/thor.png", fullImage: "" },
+  { id: 4, name: "ブラック・ウィドウ", affiliation: "アベンジャーズ", description: "高度な戦闘技術を持つエージェント。", image: "/public/images/avengers/black_widow.png", fullImage: "" },
+  { id: 5, name: "ホークアイ", affiliation: "アベンジャーズ", description: "正確な弓の技術を持つクリント・バートン。", image: "/public/images/avengers/hawkeye.png", fullImage: "" },
+  { id: 6, name: "ハルク", affiliation: "アベンジャーズ", description: "強大な力を持つブルース・バナーの変身した姿。", image: "/public/images/avengers/hulk.png", fullImage: "" },
+  { id: 7, name: "ブルース・バナー", affiliation: "アベンジャーズ", description: "ハルクへ変身する科学者。", image: "/public/images/avengers/bruce_banner.png", fullImage: "" },
+  { id: 8, name: "スパイダーマン", affiliation: "アベンジャーズの協力者", description: "蜘蛛の能力を持つピーター・パーカー。", image: "/public/images/avengers/spiderman.png", fullImage: "" },
+  { id: 9, name: "ドクター・ストレンジ", affiliation: "魔術師", description: "魔術を操る元外科医。", image: "/public/images/avengers/doctor_strange.png", fullImage: "" },
+  { id: 10, name: "ワンダ・マキシモフ", affiliation: "アベンジャーズ", description: "特殊な能力を持つスカーレット・ウィッチ。", image: "/public/images/avengers/wanda.png", fullImage: "" },
+  { id: 11, name: "ロキ", affiliation: "アスガルド", description: "幻術などを使うソーの弟。", image: "/public/images/avengers/loki.png", fullImage: "" },
 ];
 
 
