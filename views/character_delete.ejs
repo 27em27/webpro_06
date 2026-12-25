@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | キャラクター図鑑</title>
+  <link rel="stylesheet" href="/public/character.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/">キャラクター図鑑</a>
+  <nav>
+    <a href="/aot">進撃の巨人</a>
+    <a href="/harrypotter">ハリー・ポッター</a>
+    <a href="/avengers">アベンジャーズ</a>
+  </nav>
+</header>
+<main>
+  <section class="panel">
+    <h1>削除の確認</h1>
+    <p>「<%= item.name %>」を削除しますか？</p>
+    <form action="<%= base %>/delete/<%= item.id %>" method="POST">
+      <button class="button danger" type="submit">削除を確定</button>
+      <a class="button" href="<%= base %>/<%= item.id %>">キャンセル</a>
+    </form>
+  </section>
+</main>
+</body>
+</html>
