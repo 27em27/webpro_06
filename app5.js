@@ -424,4 +424,19 @@ app.get("/harrypotter/:id", (req, res) => {
   res.render("character_detail", { title: "ハリー・ポッター", base: "/harrypotter", label: "所属・寮", item: harrypotterCharacters[number] });
 });
 
+// ===== アベンジャーズ =====
+// 一覧表示
+app.get("/avengers", (req, res) => {
+  res.render("character_list", { title: "アベンジャーズ", base: "/avengers", label: "所属", data: avengersCharacters });
+});
+
+// 詳細表示（固定のURLより後に書く）
+app.get("/avengers/:id", (req, res) => {
+  const number = findNumber(avengersCharacters, req.params.id);
+  if (number == -1) {
+    return res.status(404).send("キャラクターが見つかりません。");
+  }
+  res.render("character_detail", { title: "アベンジャーズ", base: "/avengers", label: "所属", item: avengersCharacters[number] });
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
