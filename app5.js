@@ -293,4 +293,28 @@ app.post("/aot", (req, res) => {
   res.redirect("/aot");
 });
 
+// 編集画面
+app.get("/aot/edit/:id", (req, res) => {
+  const number = findNumber(aotCharacters, req.params.id);
+  if (number == -1) {
+    return res.status(404).send("キャラクターが見つかりません。");
+  }
+  res.render("character_form", { title: "進撃の巨人", base: "/aot", label: "所属", item: aotCharacters[number] });
+});
+
+// 更新
+app.post("/aot/update/:id", (req, res) => {
+  const number = findNumber(aotCharacters, req.params.id);
+  if (number == -1) {
+    return res.status(404).send("キャラクターが見つかりません。");
+  }
+  if (!validInput(req.body)) {
+    return res.status(400).send("入力内容を確認して、前の画面に戻ってください。");
+  }
+  aotCharacters[number].name = req.body.name.trim();
+  aotCharacters[number].affiliation = req.body.affiliation;
+  aotCharacters[number].description = req.body.description;
+  res.redirect("/aot/" + req.params.id);
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
