@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | キャラクター図鑑</title>
+  <link rel="stylesheet" href="/public/character.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/">キャラクター図鑑</a>
+  <nav>
+    <a href="/aot">進撃の巨人</a>
+    <a href="/harrypotter">ハリー・ポッター</a>
+    <a href="/avengers">アベンジャーズ</a>
+  </nav>
+</header>
+<main>
+  <section class="panel">
+    <% if (item == null) { %>
+      <h1>キャラクター追加</h1>
+      <form action="<%= base %>" method="POST">
+        <label>名前（必須）<input type="text" name="name" required maxlength="100"></label>
+        <label><%= label %><input type="text" name="affiliation" maxlength="100"></label>
+        <label>紹介文<textarea name="description" rows="5" maxlength="1000"></textarea></label>
+        <button class="button primary" type="submit">登録する</button>
+        <a class="button" href="<%= base %>">キャンセル</a>
+      </form>
+    <% } else { %>
+      <h1>キャラクター編集</h1>
+      <form action="<%= base %>/update/<%= item.id %>" method="POST">
+        <label>名前（必須）<input type="text" name="name" required maxlength="100" value="<%= item.name %>"></label>
+        <label><%= label %><input type="text" name="affiliation" maxlength="100" value="<%= item.affiliation %>"></label>
+        <label>紹介文<textarea name="description" rows="5" maxlength="1000"><%= item.description %></textarea></label>
+        <button class="button primary" type="submit">変更を保存</button>
+        <a class="button" href="<%= base %>/<%= item.id %>">キャンセル</a>
+      </form>
+    <% } %>
+  </section>
+</main>
+</body>
+</html>
