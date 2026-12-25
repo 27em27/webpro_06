@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | キャラクター図鑑</title>
+  <link rel="stylesheet" href="/public/character.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/">キャラクター図鑑</a>
+  <nav>
+    <a href="/aot">進撃の巨人</a>
+    <a href="/harrypotter">ハリー・ポッター</a>
+    <a href="/avengers">アベンジャーズ</a>
+  </nav>
+</header>
+<main>
+  <h1><%= title %></h1>
+  <p>登録キャラクター：<%= data.length %> 件</p>
+  <p><a class="button primary" href="<%= base %>/create">新規追加</a></p>
+  <% for (let item of data) { %>
+    <article class="card">
+      <a href="<%= base %>/<%= item.id %>">
+        <% if (item.image != "") { %>
+          <img src="<%= item.image %>" alt="<%= item.name %>">
+        <% } else { %>
+          <div class="no-image">画像なし</div>
+        <% } %>
+        <h2><%= item.name %></h2>
+      </a>
+      <p><%= item.affiliation %></p>
+      <a class="button" href="<%= base %>/<%= item.id %>">詳細を見る</a>
+    </article>
+  <% } %>
+  <% if (data.length == 0) { %><p>登録されているキャラクターがいません。</p><% } %>
+</main>
+</body>
+</html>
