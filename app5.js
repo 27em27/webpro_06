@@ -266,5 +266,11 @@ app.get("/", (req, res) => {
   res.render("character_home");
 });
 
+// ===== 進撃の巨人 =====
+// 一覧表示
+app.get("/aot", (req, res) => {
+  res.render("character_list", { title: "進撃の巨人", base: "/aot", label: "所属", data: aotCharacters });
+});
+
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
