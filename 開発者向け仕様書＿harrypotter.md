@@ -1,0 +1,81 @@
+# Webアプリケーション開発 仕様書
+
+#  開発者向け仕様
+## ハリー・ポッター キャラクター図鑑
+
+| 項目 | 内容 |
+| --- | --- |
+| 対象システム | ハリー・ポッター キャラクター図鑑 |
+| 対象者 | Webアプリケーション開発者 |
+
+## 1. 目的
+
+本システムは「ハリー・ポッター」のキャラクター情報を画像付きで管理することを目的とする．キャラクターの一覧表示，詳細表示，新規追加，編集，削除を実装する．3作品で共通の画面・処理構成を採用し，対象作品のデータのみを操作する．
+
+## 2. 開発環境
+
+| 項目 | 使用技術 |
+| --- | --- |
+| サーバー | Node.js，Express |
+| プログラミング言語 | JavaScript |
+| テンプレートエンジン | EJS |
+| 画面 | HTML，CSS |
+| データ管理 | JavaScriptの配列 |
+| クライアント通信 | HTMLフォーム，HTTP GET・POST |
+| バージョン管理 | Git |
+| 使用ポート | 8080 |
+
+## 3. システム構成
+
+```mermaid
+flowchart LR
+    A[Webブラウザ] -->|HTTPリクエスト| B[Express]
+    B --> C[キャラクター配列]
+    C --> B
+    B --> D[EJSテンプレート]
+    D -->|HTMLレスポンス| A
+    B --> E[public内の画像・CSS]
+    E --> A
+```
+
+| ファイル・ディレクトリ | 役割 |
+| --- | --- |
+| app5.js | サーバー設定，画面ルート，フォームの受信，データ操作 |
+| views/character_home.ejs | 作品選択画面 |
+| views/character_list.ejs | 3作品共通の一覧画面 |
+| views/character_detail.ejs | 詳細画面 |
+| views/character_form.ejs | 新規追加・編集フォーム |
+| views/character_delete.ejs | 削除確認画面 |
+| public/character.css | 共通の画面デザイン |
+| public/ | 画像やCSSなどの静的ファイル |
+| package.json | 依存パッケージ等の管理 |
+
+## 4. データ仕様
+
+対象作品のデータを配列 `harrypotterCharacters` で管理する設計とする．各キャラクターをJavaScriptオブジェクトで表現する．初期登録件数は10件とする．
+
+| 項目名 | 型 | 内容 | 入力条件 |
+| --- | --- | --- | --- |
+| id | Number | 識別番号 | 作品内で一意，自動付与 |
+| name | String | キャラクター名 | 必須，1〜100文字 |
+| affiliation | String | 所属・寮 | 任意，100文字以内 |
+| description | String | キャラクターの紹介文 | 任意，1000文字以内 |
+| image | String | 一覧用画像パス | 初期データのみ設定，新規登録時は空文字，編集不可 |
+| fullImage | String | 詳細用画像パス | 初期データのみ設定，新規登録時は空文字，編集不可 |
+
+データの例：
+
+```javascript
+let harrypotterCharacters = [
+  {
+    id: 1,
+    name: "ハリー・ポッター",
+    affiliation: "グリフィンドール",
+    description: "キャラクターの紹介文",
+    image: "/public/images/harrypotter/harry.png",
+    fullImage: ""
+  }
+];
+```
+
+画像は既存の `public/images/harrypotter/` 内の実ファイルを参照する．一覧と詳細に同じ画像を表示する．新規登録では画像パスを空文字とし，編集時は元の画像パスを保持する．追加時には既存IDと重複しない識別番号を割り当てる．サーバー停止後のデータ保持は行わない．
